@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mec-dev2.github.io/cnweb-sportsscout-com-3/sitemap.xml

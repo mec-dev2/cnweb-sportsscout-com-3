@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>球探体育 — 赛事数据与情报平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f9fafb;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e293b;
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .page-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: transparent;
+    }
+
+    /* Hero 区域 — 杂志式引言 */
+    .hero {
+      margin-bottom: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .hero .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 640px;
+    }
+
+    /* 正文窄栏 */
+    .content-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.4rem;
+      font-weight: 550;
+      margin-bottom: 1rem;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      border-left: 3px solid #3b82f6;
+      padding-left: 1rem;
+    }
+
+    .content-section p {
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      color: #334155;
+    }
+
+    .content-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 特征简表（杂志风格小元素） */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem 1.5rem;
+      margin: 1.8rem 0 2.2rem;
+    }
+
+    .feature-item {
+      background: #ffffff;
+      padding: 1.2rem 1rem 0.8rem;
+      border-radius: 0;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 570;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+      color: #0f172a;
+    }
+
+    .feature-item span {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    /* FAQ 摘要 — 极简风格 */
+    .faq-summary {
+      background-color: #ffffff;
+      padding: 1.5rem 1.8rem;
+      margin: 2.5rem 0 3rem;
+      border: 1px solid #e9edf2;
+      border-radius: 0;
+    }
+
+    .faq-summary h3 {
+      font-size: 1rem;
+      font-weight: 550;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      margin-bottom: 0.9rem;
+      border-bottom: 1px dashed #e2e8f0;
+      padding-bottom: 0.9rem;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 520;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    .faq-a {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-top: 0.2rem;
+    }
+
+    /* 页尾区域 — 包含链接的叙述句 */
+    .site-footer {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.8;
+    }
+
+    .site-footer a {
+      color: #1e293b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: #94a3b8;
+      font-weight: 500;
+      transition: text-decoration-color 0.2s;
+    }
+
+    .site-footer a:hover {
+      text-decoration-color: #0f172a;
+    }
+
+    .footer-meta {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body { padding: 1.8rem 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .faq-summary { padding: 1.2rem; }
+      .hero .kicker { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 杂志式横幅 -->
+  <div class="hero">
+    <div class="kicker">SportsScout · 数据洞察</div>
+    <h1>球探体育：<br>赛事情报与动态跟踪</h1>
+    <p>对于习惯用数据判断比赛走势的用户，<strong>球探体育</strong> 提供实时比分、赛程结构以及多维度统计。它并非资讯门户，而是一套专门面向赛事观察和趋势梳理的工具型平台。</p>
+  </div>
+
+  <!-- 三段介绍 + 背景说明 (融入段落) -->
+  <div class="content-section">
+    <h2>从场景出发：你为何需要它</h2>
+    <p>无论是追踪五大联赛、杯赛还是次级联赛，用户往往希望用最短时间获取结构化的赛事进程。<strong>球探体育</strong> 将联赛、盘口数据、历史交锋整合在同一个界面，免去在不同页面之间跳转的损耗。对于长期跟踪特定联赛或球队的爱好者，这种信息聚合方式减少了手动整理的成本。</p>
+
+    <p>一个典型的应用场景：某用户想快速浏览今晚欧洲赛事的实时比分与半场数据变化，同时对比近期交锋记录。通过 <a href="https://cnweb-sportsscout.com">球探体育</a> 的赛事列表，他能直接看到比分、红黄牌、关键事件等要素，而不需要刷新页面或依赖第三方推送。效率优先，界面克制——这正是该平台的设计出发点。</p>
+
+    <div class="feature-grid">
+      <div class="feature-item">
+        <strong>赛程结构</strong>
+        <span>按联赛、日期、状态分类，支持快速筛选。</span>
+      </div>
+      <div class="feature-item">
+        <strong>实时事件流</strong>
+        <span>进球、换人、点球等关键节点以时间线呈现。</span>
+      </div>
+      <div class="feature-item">
+        <strong>数据面板</strong>
+        <span>控球率、射门、角球等统计，辅助判断比赛节奏。</span>
+      </div>
+      <div class="feature-item">
+        <strong>历史对照</strong>
+        <span>近五场交锋与近期战绩并列，降低信息跳转成本。</span>
+      </div>
+    </div>
+
+    <p>以上功能并不追求花哨的动画或预测模型，而是围绕「看清比赛全貌」这一基础需求。在信息过载的体育内容环境中，<strong>球探体育</strong> 选择做减法：只呈现比赛本身，剔除无关干扰。这种克制对专业用户和资深爱好者尤为重要。</p>
+  </div>
+
+  <div class="content-section">
+    <h2>为什么是“球探”视角</h2>
+    <p>名称中的“球探”并非指传统意义上的人才挖掘，而是指向比赛观察者的工作方式：扫描多场赛事，提取关键节点，形成快速判断。平台没有内置社群或推荐流，而是让数据自己说话。用户使用 <a href="https://cnweb-sportsscout.com">球探体育</a> 的典型流程图是：选择联赛 → 浏览比分 → 查看事件 → 参考统计。每一步都服务于「更快理解比赛」这个目标。</p>
+    <p>如果你曾因为切换多个页面而错过进球，或因为数据刷新延迟而误判形势，那么这种集成的价值会更加明显。平台支持 PC 与移动端，布局保持一致，减少学习成本。</p>
+  </div>
+
+  <div class="content-section">
+    <h2>适用人群与边界</h2>
+    <p><strong>球探体育</strong> 适合以下三类用户：日常看球但希望效率更高的球迷；需要快速获取比赛统计数据的写作者或播主；以及进行多场赛事同步跟踪的决策者（如竞彩分析辅助）。它不是赌球平台，不提供任何投注建议，其全部功能建立在公开赛事数据之上。</p>
+    <p>平台不收集用户偏好数据，不推送个性化广告，界面中不存在弹窗或浮层引导。对于隐私敏感的用户来说，这是一个值得注意的差异点。同时，数据更新频率依赖官方源，极个别低级别联赛可能存在延迟，这一点在正式使用前适合了解。</p>
+  </div>
+
+  <!-- FAQ 摘要 — 杂志风格 -->
+  <div class="faq-summary">
+    <h3>常见理解误区</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q: 球探体育需要注册才能用吗？</div>
+      <div class="faq-a">A: 无需注册。首页直接展示赛事列表与数据，访客可自由浏览，没有登录墙。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q: 是否包含中文解说或赛事录像？</div>
+      <div class="faq-a">A: 不包含。平台聚焦实时赛程、比分与统计，不提供视频直播或回放功能。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q: 移动端和桌面端体验一致吗？</div>
+      <div class="faq-a">A: 响应式布局，核心数据面板在不同屏幕下保持相同信息密度，交互方式一致。</div>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 —— 句子中自然嵌入链接 -->
+  <div class="site-footer">
+    <p>如果你想直接查看当前主流联赛的实时数据面板，可前往 <a href="https://cnweb-sportsscout.com">球探体育</a> 首页。页面默认展示热门赛事列表，不需要额外操作即可浏览。对于希望深度使用数据筛选功能的用户，平台也提供了按联赛、时间、比赛状态等多维过滤方式。</p>
+    <div class="footer-meta">SportsScout · 赛事数据聚合 · 无广告 · 无追踪</div>
+  </div>
+
+</div>
+</body>
+</html>
